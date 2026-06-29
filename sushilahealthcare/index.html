@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sushila Heart Ambulance Service - 24x7 Emergency Ambulance Service in Mumbai, Navi Mumbai, Thane & Maharashtra. ICU, Cardiac, ALS, BLS Ambulance Service. Call 6353569973">
+    <meta name="keywords" content="ambulance service mumbai, ICU ambulance, cardiac ambulance, emergency ambulance, patient transport, ambulance booking">
+    <title>Sushila Heart Ambulance Service | 24x7 Emergency Ambulance in Mumbai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0A4D8C',
+                        secondary: '#DC2626',
+                        accent: '#0EA5E9',
+                        light: '#F0F9FF',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.1)' },
+                            '50%': { transform: 'scale(1)' },
+                            '75%': { transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
+        .gradient-bg { background: linear-gradient(135deg, #0A4D8C 0%, #0EA5E9 100%); }
+        .red-gradient { background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%); }
+        .hero-pattern {
+            background: linear-gradient(135deg, rgba(10,77,140,0.92) 0%, rgba(14,165,233,0.85) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="white" opacity="0.3"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.3"/><circle cx="40" cy="80" r="1" fill="white" opacity="0.3"/></svg>');
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .emergency-pulse {
+            animation: emergency-pulse 2s infinite;
+        }
+        @keyframes emergency-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .whatsapp-pulse {
+            animation: whatsapp-pulse 2s infinite;
+        }
+        @keyframes whatsapp-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #DC2626;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .slider { transition: transform 0.5s ease-in-out; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+        .modal.active { display: flex; }
+        .scroll-top {
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0A4D8C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+        .testimonial-card { transition: transform 0.5s; }
+        .booking-step { transition: all 0.3s; }
+        .booking-step.active { background: #DC2626; color: white; }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0EA5E9;
+            box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+        }
+        .service-icon {
+            transition: all 0.4s;
+        }
+        .service-card:hover .service-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Top Info Bar -->
+    <div class="bg-primary text-white py-2 text-sm hidden md:block">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span><i class="fas fa-phone-alt mr-2 animate-pulse"></i>24/7 Emergency: <strong>6353569973</strong></span>
+                <span><i class="fas fa-map-marker-alt mr-2"></i>Andheri East, Sakinaka, Mumbai – 400072</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-accent transition"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-accent transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-accent transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-accent transition"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-3">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-12 h-12 red-gradient rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-heartbeat text-white text-2xl animate-heartbeat"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-xl font-bold text-primary leading-tight">Sushila Heart</h1>
+                        <p class="text-xs text-gray-600">Ambulance Service</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#home" class="nav-link text-primary">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-primary">About</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-primary">Services</a>
+                    <a href="#booking" class="nav-link text-gray-700 hover:text-primary">Book Now</a>
+                    <a href="#gallery" class="nav-link text-gray-700 hover:text-primary">Gallery</a>
+                    <a href="#faq" class="nav-link text-gray-700 hover:text-primary">FAQ</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary">Contact</a>
+                    <button onclick="openAdminLogin()" class="text-gray-700 hover:text-primary"><i class="fas fa-user-shield"></i> Admin</button>
+                    <a href="tel:6353569973" class="bg-secondary hover:bg-red-700 text-white px-5 py-2 rounded-full transition transform hover:scale-105 flex items-center space-x-2">
+                        <i class="fas fa-phone-alt animate-pulse"></i>
+                        <span>Call Now</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-primary text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-4 border-t pt-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" class="text-primary font-medium">Home</a>
+                    <a href="#about" class="text-gray-700">About</a>
+                    <a href="#services" class="text-gray-700">Services</a>
+                    <a href="#booking" class="text-gray-700">Book Now</a>
+                    <a href="#gallery" class="text-gray-700">Gallery</a>
+                    <a href="#faq" class="text-gray-700">FAQ</a>
+                    <a href="#contact" class="text-gray-700">Contact</a>
+                    <button onclick="openAdminLogin()" class="text-left text-gray-700">Admin Login</button>
+                    <a href="tel:6353569973" class="bg-secondary text-white px-4 py-2 rounded-full text-center">
+                        <i class="fas fa-phone-alt"></i> Call 6353569973
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern text-white py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-white opacity-5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-red-500 opacity-10 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="animate-slide-up">
+                    <div class="inline-flex items-center bg-red-600 bg-opacity-30 border border-red-300 rounded-full px-4 py-1 mb-4">
+                        <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                        <span class="text-sm font-medium">Available 24×7 Emergency Service</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">
+                        24×7 Emergency <br>
+                        <span class="text-yellow-300">Ambulance Service</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-6 text-blue-100">
+                        We provide fast, reliable and professional ambulance services with trained medical staff. Available round the clock for emergency and non-emergency transportation.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <a href="#booking" class="bg-secondary hover:bg-red-700 text-white px-6 py-3 rounded-full font-semibold transition transform hover:scale-105 shadow-xl flex items-center space-x-2">
+                            <i class="fas fa-ambulance"></i>
+                            <span>Book Ambulance</span>
+                        </a>
+                        <a href="tel:6353569973" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-full font-semibold transition transform hover:scale-105 shadow-xl flex items-center space-x-2">
+                            <i class="fas fa-phone-alt animate-pulse"></i>
+                            <span>Call Now</span>
+                        </a>
+                        <a href="https://wa.me/916353569973?text=Hello%20I%20need%20ambulance%20service" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-semibold transition transform hover:scale-105 shadow-xl flex items-center space-x-2">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-4 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-shield-alt text-yellow-300"></i>
+                            <span>Licensed & Insured</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-clock text-yellow-300"></i>
+                            <span>5 Min Response</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative animate-fade-in hidden md:block">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white opacity-10 rounded-3xl blur-2xl"></div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-3xl p-8 border border-white border-opacity-20 relative">
+                            <div class="text-center">
+                                <i class="fas fa-ambulance text-9xl text-white opacity-90 animate-float"></i>
+                                <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+                                    <div class="bg-white bg-opacity-10 rounded-xl p-3">
+                                        <div class="text-3xl font-bold text-yellow-300">10K+</div>
+                                        <div class="text-xs">Lives Saved</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-10 rounded-xl p-3">
+                                        <div class="text-3xl font-bold text-yellow-300">15+</div>
+                                        <div class="text-xs">Years Exp</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-10 rounded-xl p-3">
+                                        <div class="text-3xl font-bold text-yellow-300">24/7</div>
+                                        <div class="text-xs">Available</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Phone Banner -->
+        <div class="bg-secondary mt-12 py-4">
+            <div class="container mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-phone-volume text-3xl text-white animate-pulse"></i>
+                    <div>
+                        <p class="text-xs text-red-100">EMERGENCY? CALL NOW</p>
+                        <a href="tel:6353569973" class="text-2xl md:text-3xl font-bold text-white hover:text-yellow-300 transition">6353569973</a>
+                    </div>
+                </div>
+                <div class="text-white text-sm">
+                    <i class="fas fa-map-marker-alt mr-2"></i>Serving Mumbai, Navi Mumbai, Thane & All Maharashtra
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary rounded-full opacity-10"></div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-full opacity-10"></div>
+                    <div class="bg-gradient-to-br from-primary to-accent rounded-2xl p-8 text-white relative shadow-2xl">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white bg-opacity-10 backdrop-blur rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-ambulance text-4xl mb-2"></i>
+                                <h3 class="font-bold">50+</h3>
+                                <p class="text-sm">Ambulances</p>
+                            </div>
+                            <div class="bg-white bg-opacity-10 backdrop-blur rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-user-md text-4xl mb-2"></i>
+                                <h3 class="font-bold">100+</h3>
+                                <p class="text-sm">Staff</p>
+                            </div>
+                            <div class="bg-white bg-opacity-10 backdrop-blur rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-hospital text-4xl mb-2"></i>
+                                <h3 class="font-bold">200+</h3>
+                                <p class="text-sm">Hospitals</p>
+                            </div>
+                            <div class="bg-white bg-opacity-10 backdrop-blur rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-star text-4xl mb-2"></i>
+                                <h3 class="font-bold">4.9</h3>
+                                <p class="text-sm">Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-secondary font-semibold text-sm uppercase tracking-wider">About Us</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">
+                        Trusted Emergency Ambulance Service Since Years
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        <strong class="text-primary">Sushila Heart Ambulance Service</strong> is committed to providing quick, safe and affordable ambulance services. Our experienced medical staff and well-equipped ambulances are available 24×7 for emergency and non-emergency transportation.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        We understand that in medical emergencies, every second counts. That's why our team is trained to respond swiftly with the right equipment and care to ensure patients receive the best possible support during transit.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span>Government Licensed & Certified</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span>Trained Paramedics & Doctors</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span>Modern Life-Saving Equipment</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span>GPS Enabled Vehicles</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span>Affordable & Transparent Pricing</span>
+                        </div>
+                    </div>
+                    <a href="#booking" class="inline-flex items-center space-x-2 bg-primary hover:bg-blue-800 text-white px-6 py-3 rounded-full font-semibold transition transform hover:scale-105 shadow-lg">
+                        <span>Book Ambulance Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-secondary font-semibold text-sm uppercase tracking-wider">Our Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">
+                    Complete Ambulance Solutions
+                </h2>
+                <p class="text-gray-600">
+                    We provide a wide range of ambulance services with modern medical equipment and trained professionals to handle every medical situation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="servicesGrid">
+                <!-- Services will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 md:py-20 gradient-bg text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-red-500 opacity-10 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-yellow-300 font-semibold text-sm uppercase tracking-wider">Why Choose Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">
+                    Why We're The Best Choice
+                </h2>
+                <p class="text-blue-100">
+                    Our commitment to excellence and patient care makes us the most trusted ambulance service in the region.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" id="whyChooseGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Booking Form -->
+                <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-10">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 red-gradient rounded-full flex items-center justify-center">
+                            <i class="fas fa-ambulance text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Book an Ambulance</h3>
+                            <p class="text-sm text-gray-500">Fill the form below to book instantly</p>
+                        </div>
+                    </div>
+
+                    <form id="bookingForm" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number *</label>
+                                <input type="tel" name="phone" required pattern="[0-9]{10}" class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="10 digit mobile">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Pickup Address *</label>
+                            <input type="text" name="pickup" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Enter pickup location">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Destination Hospital/Address *</label>
+                            <input type="text" name="destination" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Enter destination">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Patient Condition</label>
+                            <select name="condition" class="w-full px-4 py-3 border border-gray-300 rounded-lg transition">
+                                <option value="">Select condition</option>
+                                <option>Critical / ICU Required</option>
+                                <option>Cardiac Emergency</option>
+                                <option>Accident / Trauma</option>
+                                <option>Breathing Problem</option>
+                                <option>Pregnancy / Delivery</option>
+                                <option>Stroke / Paralysis</option>
+                                <option>Routine Transfer</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Ambulance Type *</label>
+                            <select name="ambulanceType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition">
+                                <option value="">Select ambulance type</option>
+                                <option>ICU Ambulance</option>
+                                <option>Cardiac Ambulance</option>
+                                <option>Advanced Life Support (ALS)</option>
+                                <option>Basic Life Support (BLS)</option>
+                                <option>Oxygen Ambulance</option>
+                                <option>Ventilator Ambulance</option>
+                                <option>Dead Body Freezer Box</option>
+                                <option>Dead Body Ambulance</option>
+                            </select>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Date *</label>
+                                <input type="date" name="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Time *</label>
+                                <input type="time" name="time" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                            <textarea name="notes" rows="2" class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Any additional information..."></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 bg-primary hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-lg flex items-center justify-center space-x-2">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Submit Booking</span>
+                            </button>
+                            <button type="button" onclick="whatsappBooking()" class="flex-1 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-lg flex items-center justify-center space-x-2">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp Booking</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Emergency Inquiry -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-10">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-secondary to-red-400 rounded-full flex items-center justify-center emergency-pulse">
+                                <i class="fas fa-exclamation-triangle text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800">Emergency Inquiry</h3>
+                                <p class="text-sm text-gray-500">Send us a quick message</p>
+                            </div>
+                        </div>
+
+                        <form id="inquiryForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Your Name *</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                                <input type="tel" name="phone" required pattern="[0-9]{10}" class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Your phone number">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Your Message *</label>
+                                <textarea name="message" required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg transition" placeholder="Describe your emergency..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-secondary hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-lg flex items-center justify-center space-x-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send Inquiry</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Quick Call Card -->
+                    <div class="red-gradient rounded-3xl shadow-2xl p-6 md:p-8 text-white text-center">
+                        <i class="fas fa-phone-volume text-5xl mb-3 animate-pulse"></i>
+                        <h3 class="text-2xl font-bold mb-2">Emergency? Call Now!</h3>
+                        <p class="mb-4 text-red-100">Our team is available 24/7 to assist you</p>
+                        <a href="tel:6353569973" class="inline-block bg-white text-secondary px-8 py-3 rounded-full font-bold text-xl hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-phone-alt mr-2 animate-pulse"></i>6353569973
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-secondary font-semibold text-sm uppercase tracking-wider">Gallery</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">
+                    Our Ambulance Fleet
+                </h2>
+                <p class="text-gray-600">Well-equipped, modern ambulances ready to serve you 24/7</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 md:py-20 bg-gradient-to-br from-blue-50 to-red-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-secondary font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">
+                    What Our Customers Say
+                </h2>
+                <p class="text-gray-600">Real feedback from families we have served</p>
+            </div>
+
+            <div class="relative overflow-hidden">
+                <div id="testimonialSlider" class="flex transition-transform duration-500">
+                    <!-- Will be populated by JS -->
+                </div>
+                <div class="flex justify-center mt-6 space-x-2">
+                    <button onclick="prevTestimonial()" class="w-10 h-10 bg-white shadow-lg rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextTestimonial()" class="w-10 h-10 bg-white shadow-lg rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-secondary font-semibold text-sm uppercase tracking-wider">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-3" id="faqContainer">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-secondary font-semibold text-sm uppercase tracking-wider">Contact Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">
+                    Get In Touch
+                </h2>
+                <p class="text-gray-600">We're available 24/7 to serve you</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover flex items-start space-x-4">
+                        <div class="w-14 h-14 red-gradient rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Office Address</h3>
+                            <p class="text-gray-600">Andheri East, Sakinaka, Near Metro Station, Mumbai – 400072</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover flex items-start space-x-4">
+                        <div class="w-14 h-14 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone-alt text-white text-xl animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Phone Number</h3>
+                            <a href="tel:6353569973" class="text-primary text-xl font-bold hover:text-secondary transition">6353569973</a>
+                            <p class="text-sm text-gray-500">Available 24×7</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover flex items-start space-x-4">
+                        <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fab fa-whatsapp text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">WhatsApp</h3>
+                            <a href="https://wa.me/916353569973" target="_blank" class="text-green-600 text-xl font-bold hover:text-green-700 transition">6353569973</a>
+                            <p class="text-sm text-gray-500">Quick response on WhatsApp</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover flex items-start space-x-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Working Hours</h3>
+                            <p class="text-gray-600">24 Hours / 7 Days a Week</p>
+                            <p class="text-sm text-green-600 font-semibold">Always Open for Emergencies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden h-96 lg:h-auto">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.0!2d72.8777!3d19.0760!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSakinaka%2C+Andheri+East%2C+Mumbai!5e0!3m2!1sen!2sin!4v1234567890" width="100%" height="100%" style="border:0; min-height:400px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 red-gradient rounded-full flex items-center justify-center">
+                            <i class="fas fa-heartbeat text-white text-2xl animate-heartbeat"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Sushila Heart</h3>
+                            <p class="text-xs text-gray-400">Ambulance Service</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Trusted 24/7 emergency ambulance service in Mumbai, Navi Mumbai, Thane & all Maharashtra.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-primary rounded-full flex items-center justify-center transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-pink-600 rounded-full flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-red-600 rounded-full flex items-center justify-center transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Services</a></li>
+                        <li><a href="#booking" class="hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Book Now</a></li>
+                        <li><a href="#contact" class="hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Our Services</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-chevron-right mr-2 text-xs"></i>ICU Ambulance</li>
+                        <li><i class="fas fa-chevron-right mr-2 text-xs"></i>Cardiac Ambulance</li>
+                        <li><i class="fas fa-chevron-right mr-2 text-xs"></i>ALS / BLS</li>
+                        <li><i class="fas fa-chevron-right mr-2 text-xs"></i>Oxygen Ambulance</li>
+                        <li><i class="fas fa-chevron-right mr-2 text-xs"></i>Dead Body Freezer</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Emergency Contact</h3>
+                    <div class="space-y-3 text-sm">
+                        <a href="tel:6353569973" class="flex items-center space-x-2 text-gray-300 hover:text-white transition">
+                            <i class="fas fa-phone-alt text-secondary"></i>
+                            <span>6353569973</span>
+                        </a>
+                        <a href="https://wa.me/916353569973" target="_blank" class="flex items-center space-x-2 text-gray-300 hover:text-white transition">
+                            <i class="fab fa-whatsapp text-green-500"></i>
+                            <span>WhatsApp Us</span>
+                        </a>
+                        <p class="flex items-start space-x-2 text-gray-300">
+                            <i class="fas fa-map-marker-alt text-secondary mt-1"></i>
+                            <span>Andheri East, Sakinaka, Near Metro Station, Mumbai – 400072</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-center text-sm text-gray-400">
+                <p>© 2026 Sushila Heart Ambulance Service. All Rights Reserved. | Develope By <i class="fas fa-heart text-red-500"></i> Gaurav Yadav</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="tel:6353569973" class="fixed bottom-24 right-6 z-40 w-14 h-14 md:w-16 md:h-16 bg-secondary rounded-full flex items-center justify-center shadow-2xl emergency-pulse hover:scale-110 transition">
+        <i class="fas fa-phone-alt text-white text-2xl"></i>
+    </a>
+
+    <a href="https://wa.me/916353569973?text=Hello%20I%20need%20ambulance%20service" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 md:w-16 md:h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl whatsapp-pulse hover:scale-110 transition">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTopBtn" onclick="scrollToTop()" class="scroll-top fixed bottom-40 left-6 z-40 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-2xl text-white hover:bg-blue-800 transition">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 relative">
+            <button onclick="closeAdminLogin()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-user-shield text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Admin Login</h3>
+                <p class="text-sm text-gray-500">Access the admin dashboard</p>
+            </div>
+            <form onsubmit="adminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input type="text" id="adminUser" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="admin" value="admin">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="adminPass" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="Enter password" value="admin123">
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-blue-800 text-white py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+                <p class="text-xs text-gray-500 text-center">Demo: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboardModal" class="modal items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl my-8 relative">
+            <button onclick="closeAdminDashboard()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="p-6 md:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Admin Dashboard</h2>
+                        <p class="text-sm text-gray-500">Manage bookings, inquiries and content</p>
+                    </div>
+                    <button onclick="adminLogout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm">
+                        <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                    </button>
+                </div>
+
+                <!-- Dashboard Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl p-4 text-white">
+                        <i class="fas fa-calendar-check text-2xl mb-2 opacity-80"></i>
+                        <div class="text-2xl font-bold" id="totalBookings">0</div>
+                        <div class="text-xs opacity-80">Total Bookings</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500 to-green-700 rounded-xl p-4 text-white">
+                        <i class="fas fa-ambulance text-2xl mb-2 opacity-80"></i>
+                        <div class="text-2xl font-bold">15</div>
+                        <div class="text-xs opacity-80">Active Ambulances</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-500 to-orange-700 rounded-xl p-4 text-white">
+                        <i class="fas fa-question-circle text-2xl mb-2 opacity-80"></i>
+                        <div class="text-2xl font-bold" id="totalInquiries">0</div>
+                        <div class="text-xs opacity-80">Inquiries</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl p-4 text-white">
+                        <i class="fas fa-users text-2xl mb-2 opacity-80"></i>
+                        <div class="text-2xl font-bold">100+</div>
+                        <div class="text-xs opacity-80">Staff Members</div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2 mb-4 border-b">
+                    <button onclick="switchTab('bookings')" id="tabBookings" class="px-4 py-2 font-medium text-primary border-b-2 border-primary">Bookings</button>
+                    <button onclick="switchTab('inquiries')" id="tabInquiries" class="px-4 py-2 font-medium text-gray-500 hover:text-primary">Inquiries</button>
+                    <button onclick="switchTab('export')" id="tabExport" class="px-4 py-2 font-medium text-gray-500 hover:text-primary">Export Data</button>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div id="bookingsTab">
+                    <div class="flex flex-col md:flex-row gap-3 mb-4">
+                        <input type="text" id="searchBookings" onkeyup="renderBookings()" placeholder="Search by name, phone..." class="flex-1 px-4 py-2 border rounded-lg">
+                        <button onclick="exportBookingsCSV()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm">
+                            <i class="fas fa-file-csv mr-1"></i>Export CSV
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="px-3 py-2 text-left">ID</th>
+                                    <th class="px-3 py-2 text-left">Name</th>
+                                    <th class="px-3 py-2 text-left">Phone</th>
+                                    <th class="px-3 py-2 text-left">Type</th>
+                                    <th class="px-3 py-2 text-left">Date</th>
+                                    <th class="px-3 py-2 text-left">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody"></tbody>
+                        </table>
+                        <div id="noBookings" class="text-center py-8 text-gray-500 hidden">No bookings yet</div>
+                    </div>
+                </div>
+
+                <!-- Inquiries Tab -->
+                <div id="inquiriesTab" class="hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="px-3 py-2 text-left">ID</th>
+                                    <th class="px-3 py-2 text-left">Name</th>
+                                    <th class="px-3 py-2 text-left">Phone</th>
+                                    <th class="px-3 py-2 text-left">Message</th>
+                                    <th class="px-3 py-2 text-left">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiriesTableBody"></tbody>
+                        </table>
+                        <div id="noInquiries" class="text-center py-8 text-gray-500 hidden">No inquiries yet</div>
+                    </div>
+                </div>
+
+                <!-- Export Tab -->
+                <div id="exportTab" class="hidden">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="border rounded-xl p-6 text-center">
+                            <i class="fas fa-calendar-check text-4xl text-primary mb-3"></i>
+                            <h3 class="font-bold mb-2">Export Bookings</h3>
+                            <p class="text-sm text-gray-500 mb-4">Download all booking data as CSV</p>
+                            <button onclick="exportBookingsCSV()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-800">
+                                <i class="fas fa-download mr-1"></i>Download CSV
+                            </button>
+                        </div>
+                        <div class="border rounded-xl p-6 text-center">
+                            <i class="fas fa-question-circle text-4xl text-secondary mb-3"></i>
+                            <h3 class="font-bold mb-2">Export Inquiries</h3>
+                            <p class="text-sm text-gray-500 mb-4">Download all inquiry data as CSV</p>
+                            <button onclick="exportInquiriesCSV()" class="bg-secondary text-white px-6 py-2 rounded-lg hover:bg-red-700">
+                                <i class="fas fa-download mr-1"></i>Download CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4 text-center">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
+                <i class="fas fa-check-circle text-green-500 text-5xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Success!</h3>
+            <p id="successMessage" class="text-gray-600 mb-6">Your booking has been submitted successfully. We will contact you shortly.</p>
+            <button onclick="closeSuccessModal()" class="bg-primary hover:bg-blue-800 text-white px-6 py-2 rounded-lg">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // ============ DATA ============
+        const services = [
+            { icon: 'fa-heartbeat', title: 'ICU Ambulance', desc: 'Fully equipped ICU ambulance with ventilator, monitors and critical care equipment.', color: 'red' },
+            { icon: 'fa-heart', title: 'Cardiac Ambulance', desc: 'Specialized cardiac care ambulance with defibrillator and heart monitoring systems.', color: 'pink' },
+            { icon: 'fa-procedures', title: 'Basic Life Support', desc: 'BLS ambulance for non-critical patient transport with basic medical equipment.', color: 'blue' },
+            { icon: 'fa-stethoscope', title: 'Advanced Life Support', desc: 'ALS ambulance with advanced medical equipment and trained paramedics.', color: 'indigo' },
+            { icon: 'fa-lungs', title: 'Oxygen Ambulance', desc: 'Oxygen-equipped ambulance for patients requiring respiratory support.', color: 'cyan' },
+            { icon: 'fa-wind', title: 'Ventilator Ambulance', desc: 'Ambulance with portable ventilators for critical respiratory patients.', color: 'teal' },
+            { icon: 'fa-snowflake', title: 'Dead Body Freezer Box', desc: 'Refrigerated transport for deceased with respectful and dignified service.', color: 'gray' },
+            { icon: 'fa-cross', title: 'Dead Body Ambulance', desc: 'Specialized transport for deceased with proper care and respect.', color: 'slate' },
+            { icon: 'fa-plane', title: 'Air Ambulance', desc: 'Air ambulance service assistance for long distance emergency transfers.', color: 'sky' },
+            { icon: 'fa-hospital', title: 'Patient Transfer', desc: 'Safe and comfortable inter-hospital patient transfer services.', color: 'emerald' },
+            { icon: 'fa-sign-out-alt', title: 'Hospital Discharge', desc: 'Safe transport from hospital to home after discharge with care.', color: 'green' },
+            { icon: 'fa-road', title: 'Long Distance', desc: 'Long distance ambulance service across Maharashtra and other states.', color: 'orange' },
+        ];
+
+        const whyChoose = [
+            { icon: 'fa-clock', title: '24/7 Service' },
+            { icon: 'fa-bolt', title: 'Fast Response' },
+            { icon: 'fa-user-md', title: 'Experienced Staff' },
+            { icon: 'fa-heartbeat', title: 'ICU Ambulance' },
+            { icon: 'fa-lungs', title: 'Oxygen Support' },
+            { icon: 'fa-tag', title: 'Affordable Rates' },
+            { icon: 'fa-map-marked-alt', title: 'GPS Enabled' },
+            { icon: 'fa-id-card', title: 'Pro Drivers' },
+        ];
+
+        const galleryItems = [
+            { name: 'ICU Ambulance', icon: 'fa-ambulance', color: 'from-red-500 to-red-700' },
+            { name: 'Cardiac Unit', icon: 'fa-heart', color: 'from-pink-500 to-pink-700' },
+            { name: 'Oxygen Support', icon: 'fa-lungs', color: 'from-cyan-500 to-cyan-700' },
+            { name: 'Patient Transport', icon: 'fa-procedures', color: 'from-blue-500 to-blue-700' },
+            { name: 'Medical Team', icon: 'fa-user-md', color: 'from-green-500 to-green-700' },
+            { name: 'Ventilator', icon: 'fa-wind', color: 'from-purple-500 to-purple-700' },
+            { name: 'Freezer Box', icon: 'fa-snowflake', color: 'from-gray-500 to-gray-700' },
+            { name: 'GPS Tracking', icon: 'fa-map-marked-alt', color: 'from-orange-500 to-orange-700' },
+        ];
+
+        const testimonials = [
+            { name: 'Rajesh Sharma', role: 'Mumbai', text: 'Excellent service! The ambulance arrived within 10 minutes during my father\'s emergency. The staff was very professional and caring.', rating: 5 },
+            { name: 'Priya Desai', role: 'Andheri', text: 'Sushila Heart Ambulance saved my mother\'s life. The cardiac ambulance had all necessary equipment. Highly recommended!', rating: 5 },
+            { name: 'Mohammed Khan', role: 'Thane', text: 'Very affordable and reliable service. The driver was skilled and reached the hospital safely. Thank you team!', rating: 5 },
+            { name: 'Anjali Patil', role: 'Navi Mumbai', text: 'Booked through WhatsApp, response was immediate. The whole process was smooth and hassle-free.', rating: 5 },
+            { name: 'Suresh Iyer', role: 'Powai', text: 'Professional medical staff and well-maintained ambulance. They took great care of my brother during transfer.', rating: 5 },
+        ];
+
+        const faqs = [
+            { q: 'How quickly can an ambulance arrive?', a: 'Our ambulances typically arrive within 10-15 minutes in Mumbai metropolitan area. For emergencies, we dispatch the nearest available ambulance immediately.' },
+            { q: 'What types of ambulances are available?', a: 'We provide ICU, Cardiac, ALS, BLS, Oxygen, Ventilator ambulances, Dead Body Freezer Box and Dead Body Ambulance services.' },
+            { q: 'Is service available 24×7?', a: 'Yes, we provide round-the-clock service 24 hours a day, 7 days a week, including holidays.' },
+            { q: 'Do you provide oxygen support?', a: 'Yes, all our critical care ambulances come with full oxygen support and trained paramedics.' },
+            { q: 'Can I book online?', a: 'Absolutely! You can book through our website form, call us at 6353569973, or send a WhatsApp message.' },
+            { q: 'What is the cost of ambulance service?', a: 'Our pricing is affordable and transparent. Cost depends on the type of ambulance and distance. Contact us for a quote.' },
+            { q: 'Do you provide long-distance ambulance service?', a: 'Yes, we provide long-distance ambulance services across Maharashtra and to other states as well.' },
+            { q: 'Are your paramedics trained?', a: 'Yes, all our staff including drivers and paramedics are professionally trained and certified.' },
+        ];
+
+        // ============ RENDER ============
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = services.map((s, i) => `
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 card-hover shadow-md group cursor-pointer">
+                    <div class="w-16 h-16 bg-gradient-to-br from-${s.color}-100 to-${s.color}-200 rounded-2xl flex items-center justify-center mb-4 service-icon group-hover:shadow-lg">
+                        <i class="fas ${s.icon} text-${s.color}-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">${s.title}</h3>
+                    <p class="text-sm text-gray-600">${s.desc}</p>
+                    <button onclick="bookService('${s.title}')" class="mt-4 text-primary hover:text-secondary text-sm font-semibold">
+                        Book Now <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderWhyChoose() {
+            const grid = document.getElementById('whyChooseGrid');
+            grid.innerHTML = whyChoose.map(w => `
+                <div class="bg-white bg-opacity-10 backdrop-blur rounded-2xl p-6 text-center card-hover border border-white border-opacity-20">
+                    <i class="fas ${w.icon} text-4xl text-yellow-300 mb-3"></i>
+                    <h3 class="font-semibold">${w.title}</h3>
+                </div>
+            `).join('');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = galleryItems.map(g => `
+                <div class="bg-gradient-to-br ${g.color} rounded-2xl aspect-square flex flex-col items-center justify-center text-white card-hover shadow-lg cursor-pointer overflow-hidden relative group">
+                    <i class="fas ${g.icon} text-5xl md:text-6xl mb-2 group-hover:scale-110 transition"></i>
+                    <span class="text-sm md:text-base font-semibold">${g.name}</span>
+                    <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderTestimonials() {
+            const slider = document.getElementById('testimonialSlider');
+            slider.innerHTML = testimonials.map(t => `
+                <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg h-full">
+                        <div class="flex items-center mb-3">
+                            ${'<i class="fas fa-star text-yellow-400"></i>'.repeat(t.rating)}
+                        </div>
+                        <p class="text-gray-600 mb-4 italic">"${t.text}"</p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white font-bold">
+                                ${t.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">${t.name}</h4>
+                                <p class="text-xs text-gray-500">${t.role}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFAQ() {
+            const container = document.getElementById('faqContainer');
+            container.innerHTML = faqs.map((f, i) => `
+                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                    <button onclick="toggleFAQ(${i})" class="w-full px-6 py-4 flex justify-between items-center text-left hover:bg-gray-50 transition">
+                        <span class="font-semibold text-gray-800">${f.q}</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform" id="faqIcon${i}"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600" id="faqAnswer${i}">
+                        ${f.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFAQ(i) {
+            const answer = document.getElementById('faqAnswer' + i);
+            const icon = document.getElementById('faqIcon' + i);
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // ============ TESTIMONIAL SLIDER ============
+        let testimonialIndex = 0;
+        function nextTestimonial() {
+            const slider = document.getElementById('testimonialSlider');
+            const width = slider.offsetWidth;
+            const maxIndex = testimonials.length - (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1);
+            testimonialIndex = Math.min(testimonialIndex + 1, maxIndex);
+            slider.style.transform = `translateX(-${testimonialIndex * (100 / (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1))}%)`;
+        }
+        function prevTestimonial() {
+            testimonialIndex = Math.max(testimonialIndex - 1, 0);
+            const slider = document.getElementById('testimonialSlider');
+            const itemsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+            slider.style.transform = `translateX(-${testimonialIndex * (100 / itemsPerView)}%)`;
+        }
+        setInterval(nextTestimonial, 5000);
+
+        // ============ BOOKING ============
+        function getBookings() {
+            return JSON.parse(localStorage.getItem('bookings') || '[]');
+        }
+        function saveBookings(b) { localStorage.setItem('bookings', JSON.stringify(b)); }
+        function getInquiries() {
+            return JSON.parse(localStorage.getItem('inquiries') || '[]');
+        }
+        function saveInquiries(i) { localStorage.setItem('inquiries', JSON.stringify(i)); }
+
+        // WhatsApp number jahan saare booking/inquiry messages jaayenge
+        const OWNER_WHATSAPP_NUMBER = '916353569973'; // 91 + 6353569973
+
+        function sendToOwnerWhatsApp(message) {
+            // Naya tab/window me WhatsApp khulega owner ke number pe, message pre-filled hoga
+            window.open(`https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${message}`, '_blank');
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const booking = {
+                id: 'BK' + Date.now(),
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                pickup: formData.get('pickup'),
+                destination: formData.get('destination'),
+                condition: formData.get('condition'),
+                ambulanceType: formData.get('ambulanceType'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                notes: formData.get('notes'),
+                createdAt: new Date().toLocaleString('en-IN')
+            };
+            const bookings = getBookings();
+            bookings.unshift(booking);
+            saveBookings(bookings);
+
+            // Submit Booking par bhi WhatsApp message owner ke number pe jaayega
+            const msg = `*New Ambulance Booking*%0A%0A*Name:* ${booking.name}%0A*Phone:* ${booking.phone}%0A*Pickup:* ${booking.pickup}%0A*Destination:* ${booking.destination}%0A*Condition:* ${booking.condition || 'Not specified'}%0A*Ambulance:* ${booking.ambulanceType}%0A*Date:* ${booking.date}%0A*Time:* ${booking.time}%0A*Notes:* ${booking.notes || 'None'}`;
+            sendToOwnerWhatsApp(msg);
+
+            document.getElementById('successMessage').textContent = 'Your ambulance booking has been received successfully! Our team will contact you within 5 minutes.';
+            document.getElementById('successModal').classList.add('active');
+            e.target.reset();
+        });
+
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const inquiry = {
+                id: 'IN' + Date.now(),
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                message: formData.get('message'),
+                createdAt: new Date().toLocaleString('en-IN')
+            };
+            const inquiries = getInquiries();
+            inquiries.unshift(inquiry);
+            saveInquiries(inquiries);
+
+            // Emergency Inquiry submit hote hi WhatsApp message owner ke number pe jaayega
+            const msg = `*New Emergency Inquiry*%0A%0A*Name:* ${inquiry.name}%0A*Phone:* ${inquiry.phone}%0A*Message:* ${inquiry.message}`;
+            sendToOwnerWhatsApp(msg);
+
+            document.getElementById('successMessage').textContent = 'Your inquiry has been sent! We will respond shortly via call or WhatsApp.';
+            document.getElementById('successModal').classList.add('active');
+            e.target.reset();
+        });
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function whatsappBooking() {
+            const form = document.getElementById('bookingForm');
+            const formData = new FormData(form);
+            const msg = `*New Ambulance Booking*%0A%0A*Name:* ${formData.get('name')}%0A*Phone:* ${formData.get('phone')}%0A*Pickup:* ${formData.get('pickup')}%0A*Destination:* ${formData.get('destination')}%0A*Condition:* ${formData.get('condition')}%0A*Ambulance:* ${formData.get('ambulanceType')}%0A*Date:* ${formData.get('date')}%0A*Time:* ${formData.get('time')}`;
+            sendToOwnerWhatsApp(msg);
+        }
+
+        function bookService(serviceName) {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                const select = document.querySelector('select[name="ambulanceType"]');
+                for (let opt of select.options) {
+                    if (opt.value.includes(serviceName.split(' ')[0])) {
+                        select.value = opt.value;
+                        break;
+                    }
+                }
+            }, 500);
+        }
+
+        // ============ ADMIN ============
+        function openAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+        }
+        function adminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            if (user === 'admin' && pass === 'admin123') {
+                localStorage.setItem('adminAuth', 'true');
+                closeAdminLogin();
+                openAdminDashboard();
+            } else {
+                alert('Invalid credentials');
+            }
+        }
+        function adminLogout() {
+            localStorage.removeItem('adminAuth');
+            closeAdminDashboard();
+        }
+        function openAdminDashboard() {
+            if (localStorage.getItem('adminAuth') === 'true') {
+                document.getElementById('adminDashboardModal').classList.add('active');
+                updateDashboard();
+            } else {
+                openAdminLogin();
+            }
+        }
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.remove('active');
+        }
+        function updateDashboard() {
+            document.getElementById('totalBookings').textContent = getBookings().length;
+            document.getElementById('totalInquiries').textContent = getInquiries().length;
+            renderBookings();
+            renderInquiries();
+        }
+        function switchTab(tab) {
+            document.querySelectorAll('[id^="tab"]').forEach(t => {
+                t.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                t.classList.add('text-gray-500');
+            });
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('text-primary', 'border-b-2', 'border-primary');
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('text-gray-500');
+            
+            ['Bookings', 'Inquiries', 'Export'].forEach(t => {
+                document.getElementById(t.toLowerCase() + 'Tab').classList.add('hidden');
+            });
+            document.getElementById(tab + 'Tab').classList.remove('hidden');
+        }
+        function renderBookings() {
+            const bookings = getBookings();
+            const search = document.getElementById('searchBookings').value.toLowerCase();
+            const filtered = bookings.filter(b => 
+                b.name.toLowerCase().includes(search) || 
+                b.phone.includes(search) ||
+                b.ambulanceType.toLowerCase().includes(search)
+            );
+            const tbody = document.getElementById('bookingsTableBody');
+            const noBookings = document.getElementById('noBookings');
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                noBookings.classList.remove('hidden');
+            } else {
+                noBookings.classList.add('hidden');
+                tbody.innerHTML = filtered.slice(0, 20).map(b => `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="px-3 py-2 text-xs">${b.id}</td>
+                        <td class="px-3 py-2 font-medium">${b.name}</td>
+                        <td class="px-3 py-2">${b.phone}</td>
+                        <td class="px-3 py-2 text-xs">${b.ambulanceType}</td>
+                        <td class="px-3 py-2 text-xs">${b.date}</td>
+                        <td class="px-3 py-2">
+                            <button onclick="deleteBooking('${b.id}')" class="text-red-500 hover:text-red-700 text-xs">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+        function renderInquiries() {
+            const inquiries = getInquiries();
+            const tbody = document.getElementById('inquiriesTableBody');
+            const noInq = document.getElementById('noInquiries');
+            
+            if (inquiries.length === 0) {
+                tbody.innerHTML = '';
+                noInq.classList.remove('hidden');
+            } else {
+                noInq.classList.add('hidden');
+                tbody.innerHTML = inquiries.slice(0, 20).map(i => `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="px-3 py-2 text-xs">${i.id}</td>
+                        <td class="px-3 py-2 font-medium">${i.name}</td>
+                        <td class="px-3 py-2">${i.phone}</td>
+                        <td class="px-3 py-2 text-xs max-w-xs truncate">${i.message}</td>
+                        <td class="px-3 py-2">
+                            <button onclick="deleteInquiry('${i.id}')" class="text-red-500 hover:text-red-700 text-xs">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+        function deleteBooking(id) {
+            if (confirm('Delete this booking?')) {
+                saveBookings(getBookings().filter(b => b.id !== id));
+                updateDashboard();
+            }
+        }
+        function deleteInquiry(id) {
+            if (confirm('Delete this inquiry?')) {
+                saveInquiries(getInquiries().filter(i => i.id !== id));
+                updateDashboard();
+            }
+        }
+        function exportBookingsCSV() {
+            const bookings = getBookings();
+            if (bookings.length === 0) { alert('No bookings to export'); return; }
+            const headers = ['ID', 'Name', 'Phone', 'Pickup', 'Destination', 'Condition', 'Ambulance Type', 'Date', 'Time', 'Notes', 'Created At'];
+            const rows = bookings.map(b => [b.id, b.name, b.phone, b.pickup, b.destination, b.condition, b.ambulanceType, b.date, b.time, b.notes, b.createdAt]);
+            const csv = [headers, ...rows].map(r => r.map(c => `"${(c || '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
+            downloadCSV(csv, 'bookings.csv');
+        }
+        function exportInquiriesCSV() {
+            const inquiries = getInquiries();
+            if (inquiries.length === 0) { alert('No inquiries to export'); return; }
+            const headers = ['ID', 'Name', 'Phone', 'Message', 'Created At'];
+            const rows = inquiries.map(i => [i.id, i.name, i.phone, i.message, i.createdAt]);
+            const csv = [headers, ...rows].map(r => r.map(c => `"${(c || '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
+            downloadCSV(csv, 'inquiries.csv');
+        }
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+        }
+
+        // ============ UTILITIES ============
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Scroll to top
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 300) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Set min date for booking
+        const dateInput = document.querySelector('input[type="date"]');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Initialize
+        renderServices();
+        renderWhyChoose();
+        renderGallery();
+        renderTestimonials();
+        renderFAQ();
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
